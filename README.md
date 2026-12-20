@@ -2,7 +2,7 @@
 
 一个极简的安卓「视频动态壁纸」App：四段 AI 应用开机动画的循环片段，选一段就能设成桌面动态壁纸。
 
-- 体积 2.8 MB，**完全离线**，不联网、无广告、无统计
+- 体积 2.7 MB，**完全离线**，不联网、无广告、无统计
 - 只申请 `SET_WALLPAPER`（设置壁纸）和动态壁纸服务绑定所需的系统权限
 - 视频静音播放，锁屏或切后台自动暂停，不空转耗电
 - 不用 Gradle / Android Studio，`aapt2 + javac + d8 + apksigner` 就能出包
@@ -48,10 +48,18 @@ build.sh
 ### 关于图标
 
 仓库里的 `ic.xml` / `thumb.xml` 是渐变占位图，保证克隆下来就能编译。
-发布版 APK 用的是二次元插画图标与缩略图，因为插画版权不在 MIT 范围内，
-所以不随仓库分发。想要一模一样的外观：自己把任意插画做成
-`res/drawable/ic.png`（建议 192×192）和 `res/drawable/thumb.jpg`（建议 540×960），
-删掉同名 xml 再编译即可。
+发布版 APK 用的是第 1 段动画（Claude · 月下持剑少女）的橙发持剑少女截图：
+`ic.png` 为方形特写图标，`thumb.jpg` 为 9:16 竖版预览图。因为截图版权不在 MIT 范围内，
+所以不随仓库分发。想要一模一样的外观：
+
+```bash
+# 任取一帧自己的视频，导出图标与缩略图
+ffmpeg -i w01.mp4 -vf "crop=ih:ih,scale=192:192" -frames:v 1 res/drawable/ic.png
+ffmpeg -i w01.mp4 -vf "scale=540:960:force_original_aspect_ratio=increase,crop=540:960" \
+  -q:v 3 -frames:v 1 res/drawable/thumb.jpg
+rm res/drawable/ic.xml res/drawable/thumb.xml   # 同名资源会冲突
+bash build.sh
+```
 
 ## 素材授权（重要）
 
@@ -67,8 +75,9 @@ build.sh
 
 ## 版本
 
-- `1.0.2`（versionCode 14）：修复进入 App 后底部纯白条；恢复插画图标与缩略图
-- `1.0.1`（versionCode 13）：同上白边修复，但图标临时换成了纯 XML 渐变
+- `1.0.3`（versionCode 15）：图标与缩略图还原为持剑少女原图
+- `1.0.2`（versionCode 14）：修复底部白边；图标临时换成插画，已废
+- `1.0.1`（versionCode 13）：修白边，但图标/缩略图被改成纯 XML 渐变，已废
 
 ## 已知限制
 
