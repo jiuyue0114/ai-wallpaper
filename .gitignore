@@ -1,0 +1,18 @@
+# 构建产物
+build/
+*.apk
+*.zip
+
+# 视频素材：因 CC BY-NC-ND 4.0 不入库（保留 README）
+assets/*.mp4
+assets/*.webm
+
+# 签名文件
+*.keystore
+*.jks
+
+# IDE / 系统
+.idea/
+.gradle/
+.DS_Store
+Thumbs.db
