@@ -2,7 +2,7 @@
 
 一个极简的安卓「视频动态壁纸」App：四段 AI 应用开机动画的循环片段，选一段就能设成桌面动态壁纸。
 
-- 体积 2.6 MB，**完全离线**，不联网、无广告、无统计
+- 体积 2.8 MB，**完全离线**，不联网、无广告、无统计
 - 只申请 `SET_WALLPAPER`（设置壁纸）和动态壁纸服务绑定所需的系统权限
 - 视频静音播放，锁屏或切后台自动暂停，不空转耗电
 - 不用 Gradle / Android Studio，`aapt2 + javac + d8 + apksigner` 就能出包
@@ -40,10 +40,18 @@ AndroidManifest.xml
 java/com/doubao/aiwall/MainActivity.java   # 选择界面
 java/com/doubao/aiwall/Wallpaper.java      # 壁纸服务
 res/xml/wallpaper.xml                      # 壁纸元数据
-res/drawable/thumb.xml, ic.xml             # 缩略图与图标（纯 XML，无二进制资源）
+res/drawable/ic.xml, thumb.xml             # 图标与缩略图的占位图（纯 XML）
 assets/w01.mp4 ... w04.mp4                 # 视频素材，不入库，见 assets/README.md
 build.sh
 ```
+
+### 关于图标
+
+仓库里的 `ic.xml` / `thumb.xml` 是渐变占位图，保证克隆下来就能编译。
+发布版 APK 用的是二次元插画图标与缩略图，因为插画版权不在 MIT 范围内，
+所以不随仓库分发。想要一模一样的外观：自己把任意插画做成
+`res/drawable/ic.png`（建议 192×192）和 `res/drawable/thumb.jpg`（建议 540×960），
+删掉同名 xml 再编译即可。
 
 ## 素材授权（重要）
 
@@ -56,6 +64,11 @@ build.sh
 - ❌ 修改后再发布（补帧、调色、重剪、换音轨都算）
 
 因此 **本仓库不包含 mp4**，请按 `assets/README.md` 自行放置。
+
+## 版本
+
+- `1.0.2`（versionCode 14）：修复进入 App 后底部纯白条；恢复插画图标与缩略图
+- `1.0.1`（versionCode 13）：同上白边修复，但图标临时换成了纯 XML 渐变
 
 ## 已知限制
 
